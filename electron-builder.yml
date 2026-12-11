@@ -1,0 +1,35 @@
+appId: com.applog.app
+productName: Applog
+npmRebuild: false
+electronDist: node_modules/electron/dist
+directories:
+  buildResources: build
+  output: dist
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!scripts/*'
+  - '!docs/**'
+  - '!.editorconfig'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!README.md'
+asarUnpack:
+  - resources/**
+extraResources:
+  - from: resources/icon.png
+    to: icon.png
+win:
+  executableName: Applog
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  artifactName: ${name}-${version}-setup.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+  oneClick: false
+  allowToChangeInstallationDirectory: true
